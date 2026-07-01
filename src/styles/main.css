@@ -1,0 +1,83 @@
+/**
+ * main.css — Punto de entrada de estilos.
+ * Importa todas las capas en orden de especificidad (ITCSS-lite).
+ * Para agregar estilos nuevos: crear un archivo en components/ e importarlo aquí.
+ */
+
+/* 1. Base — Variables, reset, tipografía */
+@import './base.css';
+
+/* 2. Layout — Navbar, grid principal, wrapper */
+@import './layout.css';
+
+/* 3. Componentes — UI atoms y moléculas */
+@import './components/card.css';
+@import './components/sidebar.css';
+@import './components/info-panel.css';
+@import './components/itinerary.css';
+@import './components/buttons.css';
+
+/* ── Animaciones globales ─────────────────────────────────────────────────── */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(6px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ── Responsive ───────────────────────────────────────────────────────────── */
+@media (max-width: 1200px) {
+    .ui-wrapper {
+        grid-template-columns: 310px 1fr;
+        padding: 6.2rem 1.5rem 1.5rem 1.5rem;
+        gap: 1.2rem;
+    }
+    .navbar {
+        top: 1.2rem;
+        left: 1.5rem;
+        right: 1.5rem;
+    }
+    .info-panel {
+        grid-template-columns: 1fr;
+        overflow-y: auto;
+    }
+}
+
+@media (max-width: 992px) {
+    body {
+        overflow-y: auto;
+    }
+    .ui-wrapper {
+        grid-template-columns: 1fr;
+        grid-template-rows: auto auto;
+        grid-template-areas:
+            "sidebar"
+            "infopanel";
+        padding: 8rem 1.2rem 1.2rem 1.2rem;
+        overflow-y: auto;
+    }
+    .sidebar-regions,
+    .info-panel {
+        align-self: stretch;
+        max-width: none;
+    }
+    .info-panel {
+        grid-template-columns: 1fr;
+        height: auto;
+    }
+    .navbar {
+        position: absolute;
+        flex-direction: column;
+        gap: 1rem;
+        padding: 1.2rem;
+    }
+    .nav-links {
+        gap: 1.2rem;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+}

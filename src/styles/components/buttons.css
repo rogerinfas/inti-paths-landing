@@ -1,0 +1,37 @@
+/* ==========================================================================
+   components/buttons.css — Booking / CTA button
+   ========================================================================== */
+
+.booking-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.75rem;
+    width: 100%;
+    background: var(--accent-color);
+    border: none;
+    border-radius: 10px;
+    padding: 0.95rem;
+    color: #0c0a08;
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-decoration: none;
+    cursor: pointer;
+    transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    box-shadow: 0 4px 15px var(--accent-glow);
+}
+
+.booking-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px var(--accent-glow);
+    filter: brightness(1.1);
+}
+
+.arrow-icon {
+    transition: transform 0.3s ease;
+}
+
+.booking-btn:hover .arrow-icon {
+    transform: translateX(4px);
+}

@@ -1,0 +1,133 @@
+/* ==========================================================================
+   components/itinerary.css — Panel right: image gallery & timeline
+   ========================================================================== */
+
+/* Panel Right (Image Gallery & Timeline) */
+.panel-right {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+}
+
+/* Destination Image Container — imágenes 1024×1024 (1:1) */
+.destination-image-container {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    /* Respeta el ratio cuadrado nativo de las imágenes */
+    max-height: 340px;
+    /* Evita que sea enorme en pantallas muy altas */
+    border-radius: 14px;
+    overflow: hidden;
+    margin-bottom: 1.2rem;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5), 0 0 0 1px rgba(255, 255, 255, 0.04);
+    flex-shrink: 0;
+    background: rgba(0, 0, 0, 0.4);
+}
+
+.dest-preview {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    /* Imagen completa, sin recorte */
+    object-position: center center;
+    opacity: 0;
+    transition: opacity 0.8s ease, transform 1.2s ease;
+    transform: scale(1.03);
+    z-index: 1;
+}
+
+.dest-preview.active {
+    opacity: 1;
+    z-index: 2;
+    transform: scale(1);
+}
+
+/* Suggested Itinerary Timeline */
+.itinerary-container {
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
+}
+
+.itinerary-title {
+    font-size: 0.65rem;
+    font-weight: 700;
+    letter-spacing: 0.15em;
+    color: var(--text-secondary);
+    margin-bottom: 0.8rem;
+}
+
+.itinerary-timeline {
+    position: relative;
+    flex-grow: 1;
+}
+
+.itinerary-timeline::before {
+    content: '';
+    position: absolute;
+    top: 0.4rem;
+    bottom: 0.4rem;
+    left: 2rem;
+    width: 1px;
+    background: rgba(255, 255, 255, 0.08);
+}
+
+.itinerary-content {
+    display: none;
+    flex-direction: column;
+    gap: 0.8rem;
+    animation: fadeIn 0.6s forwards ease-out;
+}
+
+.itinerary-content.active {
+    display: flex;
+}
+
+.timeline-step {
+    display: flex;
+    gap: 1.5rem;
+    position: relative;
+}
+
+.step-day {
+    flex-shrink: 0;
+    width: 4rem;
+    height: 1.6rem;
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.62rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    color: var(--accent-color);
+    z-index: 2;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);
+    transition: color 0.5s ease, border-color 0.5s ease;
+}
+
+.step-details {
+    display: flex;
+    flex-direction: column;
+}
+
+.step-details h5 {
+    font-family: var(--font-body);
+    font-size: 0.82rem;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin-bottom: 0.2rem;
+}
+
+.step-details p {
+    font-size: 0.72rem;
+    color: var(--text-secondary);
+    line-height: 1.45;
+}

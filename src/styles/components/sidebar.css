@@ -1,0 +1,101 @@
+/* ==========================================================================
+   components/sidebar.css — Sidebar regions selector
+   ========================================================================== */
+
+/* Sidebar Regions Selector */
+.sidebar-regions {
+    grid-area: sidebar;
+    align-self: start;
+    display: flex;
+    flex-direction: column;
+    gap: 1.2rem;
+    margin-top: 0.5rem;
+}
+
+.section-title {
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.2em;
+    color: var(--text-secondary);
+    text-transform: uppercase;
+}
+
+.region-buttons {
+    display: flex;
+    flex-direction: column;
+    gap: 0.8rem;
+}
+
+.region-btn {
+    background: rgba(255, 255, 255, 0.015);
+    border: 1px solid rgba(255, 255, 255, 0.04);
+    border-radius: 10px;
+    padding: 1.1rem;
+    text-align: left;
+    cursor: pointer;
+    color: var(--text-secondary);
+    display: flex;
+    flex-direction: column;
+    transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    position: relative;
+    overflow: hidden;
+}
+
+.region-btn::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    height: 100%;
+    width: 3px;
+    background: transparent;
+    transition: background-color 0.4s ease;
+}
+
+.region-num {
+    font-size: 0.6rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    opacity: 0.5;
+    margin-bottom: 0.2rem;
+}
+
+.region-name {
+    font-family: var(--font-heading);
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: var(--text-primary);
+    transition: transform 0.4s ease, color 0.4s ease;
+}
+
+.region-desc {
+    font-size: 0.68rem;
+    margin-top: 0.2rem;
+    opacity: 0.7;
+}
+
+/* Hover States for Region Buttons */
+.region-btn:hover {
+    background: rgba(255, 255, 255, 0.04);
+    border-color: rgba(255, 255, 255, 0.12);
+    transform: translateX(4px);
+    color: var(--text-primary);
+}
+
+/* Active State for Region Buttons */
+.region-btn.active {
+    background: rgba(255, 255, 255, 0.06);
+    border-color: rgba(255, 255, 255, 0.16);
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+    transform: translateX(6px);
+}
+
+.region-btn.active::before {
+    background: var(--accent-color);
+    box-shadow: 0 0 10px var(--accent-glow);
+}
+
+.region-btn.active .region-name {
+    color: var(--accent-color);
+    text-shadow: 0 0 10px var(--accent-glow);
+}
