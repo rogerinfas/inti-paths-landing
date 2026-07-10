@@ -8,6 +8,8 @@
 import { bus } from './EventBus.js';
 import { DESTINATIONS } from '../data/destinations.js';
 
+let _initialized = false;
+
 const _state = {
   activeId: DESTINATIONS[0].id,
   audioActive: false,
@@ -27,7 +29,8 @@ export const State = {
 
   /** Cambiar destino activo. Emite 'state:destination' con el objeto destino. */
   setDestination(id) {
-    if (id === _state.activeId) return;
+    if (_initialized && id === _state.activeId) return;
+    _initialized = true;
     _state.activeId = id;
     bus.emit('state:destination', State.getActiveDestination());
   },

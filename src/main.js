@@ -41,4 +41,23 @@ document.addEventListener('DOMContentLoaded', () => {
 
   // 4. Activar destino inicial para sincronizar toda la UI
   State.setDestination(State.get().activeId);
+
+  // 5. Menú hamburguesa (mobile)
+  const btnMenu = document.getElementById('btn-menu');
+  const navLinks = document.querySelector('.nav-links');
+  if (btnMenu && navLinks) {
+    btnMenu.addEventListener('click', () => {
+      const isOpen = navLinks.classList.toggle('open');
+      btnMenu.classList.toggle('active', isOpen);
+      btnMenu.setAttribute('aria-expanded', isOpen);
+    });
+    // Cerrar menú al hacer click en un enlace
+    navLinks.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => {
+        navLinks.classList.remove('open');
+        btnMenu.classList.remove('active');
+        btnMenu.setAttribute('aria-expanded', 'false');
+      });
+    });
+  }
 });

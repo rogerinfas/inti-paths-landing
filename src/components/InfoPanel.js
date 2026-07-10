@@ -1,6 +1,7 @@
 /**
  * InfoPanel.js — Orquestador del panel de información derecho.
  * Gestiona la galería de imágenes, el contenido del destino y el itinerario.
+ * Usa GSAP para transiciones animadas entre destinos.
  *
  * @module components/InfoPanel
  */
@@ -15,6 +16,7 @@ export class InfoPanel {
   #panelEl;
   #statDuration;
   #statPrice;
+  #isFirstRender = true;
 
   constructor(panelEl) {
     this.#panelEl = panelEl;
@@ -38,9 +40,9 @@ export class InfoPanel {
       if (step) {
         const destId = step.dataset.destId;
         const day = step.dataset.day;
-        this.#panelEl.querySelectorAll('.dest-preview').forEach(img => {
-          if (img.dataset.id === destId) {
-            img.classList.toggle('active', img.dataset.day === day);
+        this.#panelEl.querySelectorAll('.dest-preview').forEach(pic => {
+          if (pic.dataset.id === destId) {
+            pic.classList.toggle('active', pic.dataset.day === day);
           }
         });
       }
@@ -53,8 +55,8 @@ export class InfoPanel {
 
   #render(dest) {
     // 1. Imágenes (crossfade por CSS). Por defecto, activar el día 1 (index 0) del destino actual.
-    this.#panelEl.querySelectorAll('.dest-preview').forEach(img => {
-      img.classList.toggle('active', img.dataset.id === dest.id && img.dataset.day === "0");
+    this.#panelEl.querySelectorAll('.dest-preview').forEach(pic => {
+      pic.classList.toggle('active', pic.dataset.id === dest.id && pic.dataset.day === "0");
     });
 
     // 2. Contenidos descripción
@@ -74,6 +76,65 @@ export class InfoPanel {
     // 5. CSS color vars globales
     document.documentElement.style.setProperty('--accent-color', dest.color);
     document.documentElement.style.setProperty('--accent-glow',  dest.glow);
+
+    // 6. GSAP Animations
+    this.#animateTransition(dest.id);
+  }
+
+  // ─── GSAP Animations ───────────────────────────────────────────────────
+
+  #animateTransition(destId) {
+    const activeContent = this.#panelEl.querySelector(`.info-content[data-id="${destId}"]`);
+    const activeItinerary = this.#panelEl.querySelector(`.itinerary-content[data-id="${destId}"]`);
+    if (!activeContent || typeof gsap === 'undefined') return;
+
+    const duration = this.#isFirstRender ? 0.8 : 0.5;
+    const ease = 'power3.out';
+
+    // Animate info-content children: tag, title, text, services
+    const tag = activeContent.querySelector('.region-tag');
+    const title = activeContent.querySelector('.destination-title');
+    const text = activeContent.querySelector('.destination-text');
+    const serviceItems = activeContent.querySelectorAll('.services-block li');
+
+    gsap.fromTo(tag,
+      { opacity: 0, x: -15 },
+      { opacity: 1, x: 0, duration: duration * 0.6, ease }
+    );
+    gsap.fromTo(title,
+      { opacity: 0, y: 20 },
+      { opacity: 1, y: 0, duration, ease, delay: 0.05 }
+    );
+    gsap.fromTo(text,
+      { opacity: 0, y: 12 },
+      { opacity: 1, y: 0, duration: duration * 0.9, ease, delay: 0.1 }
+    );
+    if (serviceItems.length) {
+      gsap.fromTo(serviceItems,
+        { opacity: 0, y: 8 },
+        { opacity: 1, y: 0, duration: 0.35, ease, stagger: 0.04, delay: 0.15 }
+      );
+    }
+
+    // Animate stats
+    const statsWrapper = this.#panelEl.querySelector('.destination-stats-wrapper');
+    if (statsWrapper) {
+      gsap.fromTo(statsWrapper,
+        { opacity: 0, y: 10 },
+        { opacity: 1, y: 0, duration: 0.5, ease, delay: 0.2 }
+      );
+    }
+
+    // Animate itinerary steps
+    if (activeItinerary) {
+      const steps = activeItinerary.querySelectorAll('.timeline-step');
+      gsap.fromTo(steps,
+        { opacity: 0, x: 20 },
+        { opacity: 1, x: 0, duration: 0.45, ease, stagger: 0.08, delay: 0.1 }
+      );
+    }
+
+    this.#isFirstRender = false;
   }
 
   // ─── HTML Builder ────────────────────────────────────────────────────────
@@ -109,8 +170,10 @@ export class InfoPanel {
       <div class="panel-right">
         <div class="destination-image-container">
           ${DESTINATIONS.map(d => d.itinerary.map((step, index) => `
-            <img class="dest-preview" data-id="${d.id}" data-day="${index}"
-                 src="${step.image}" alt="${d.name} - ${step.day}" loading="lazy">
+            <picture class="dest-preview" data-id="${d.id}" data-day="${index}">
+              <source srcset="${step.image.replace('.png', '.webp')}" type="image/webp">
+              <img src="${step.image}" alt="${d.name} - ${step.day}" loading="lazy">
+            </picture>
           `).join('')).join('')}
         </div>
         <div class="itinerary-container">

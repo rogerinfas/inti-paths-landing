@@ -11,7 +11,7 @@
   <meta property="og:title" content="Inti Paths · Viajes de Lujo a Perú">
   <meta property="og:description" content="Portal interactivo para diseñar tu aventura premium a los destinos más sagrados del Perú.">
   <meta property="og:type" content="website">
-  <meta property="og:image" content="assets/images/machu_picchu.png">
+  <meta property="og:image" content="assets/images/machu_picchu.webp">
 
   <!-- Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -40,16 +40,25 @@
       <a href="#contacto">Contacto</a>
     </nav>
 
-    <button id="btn-audio" class="nav-audio-btn" title="Activar/Desactivar Sonido Ambiental" aria-pressed="false">
-      <svg class="icon-sound" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true">
-        <path fill="currentColor" d="M16.5 12c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77zm-9 6.77H1v4h4l5 5V5l-5 5z"/>
-      </svg>
-      <span class="btn-text">Sonido OFF</span>
-    </button>
+    <div class="nav-actions">
+      <button id="btn-audio" class="nav-audio-btn" title="Activar/Desactivar Sonido Ambiental" aria-pressed="false">
+        <svg class="icon-sound" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true">
+          <path fill="currentColor" d="M16.5 12c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77zm-9 6.77H1v4h4l5 5V5l-5 5z"/>
+        </svg>
+        <span class="btn-text">Sonido OFF</span>
+      </button>
+
+      <!-- Hamburger menu (mobile) -->
+      <button id="btn-menu" class="hamburger" aria-label="Abrir menú" aria-expanded="false">
+        <span class="hamburger-line"></span>
+        <span class="hamburger-line"></span>
+        <span class="hamburger-line"></span>
+      </button>
+    </div>
   </header>
 
-  <!-- ── Layout Principal ───────────────────────────────────────────────── -->
-  <main class="ui-wrapper">
+  <!-- ── Layout Principal (Hero / Destinos) ─────────────────────────────── -->
+  <main class="ui-wrapper" id="destinos">
 
     <!-- Sidebar izquierdo: inyectado por Sidebar.js -->
     <nav class="sidebar-regions card" aria-label="Selección de destino">
@@ -63,6 +72,151 @@
     </section>
 
   </main>
+
+  <!-- ── Sección Experiencias ────────────────────────────────────────────── -->
+  <section class="section-fullpage" id="experiencias">
+    <div class="section-inner">
+      <span class="section-tag">LO QUE NOS DISTINGUE</span>
+      <h2 class="section-heading">Experiencias <em>Transformadoras</em></h2>
+      <p class="section-subtitle">Cada viaje es una obra maestra diseñada para despertar tus sentidos.</p>
+
+      <div class="experience-grid">
+        <!-- Experiencia 1 -->
+        <article class="experience-card">
+          <div class="experience-icon">
+            <svg viewBox="0 0 24 24" width="32" height="32" aria-hidden="true"><path fill="currentColor" d="M8.1 13.34l2.83-2.83L3.91 3.5a4.008 4.008 0 000 5.66l4.19 4.18zm6.78-1.81c1.53.71 3.68.21 5.27-1.38 1.91-1.91 2.28-4.65.81-6.12-1.46-1.46-4.2-1.1-6.12.81-1.59 1.59-2.09 3.74-1.38 5.27L3.7 19.87l1.41 1.41L12 14.41l6.88 6.88 1.41-1.41L13.41 13l1.47-1.47z"/></svg>
+          </div>
+          <h3>Gastronomía de Autor</h3>
+          <p>Cenas privadas con chefs galardonados en escenarios imposibles: cumbres andinas, balsas amazónicas y viñedos centenarios.</p>
+        </article>
+
+        <!-- Experiencia 2 -->
+        <article class="experience-card">
+          <div class="experience-icon">
+            <svg viewBox="0 0 24 24" width="32" height="32" aria-hidden="true"><path fill="currentColor" d="M13.127 14.56l1.43-1.43 6.44 6.443L19.57 21zm.295-7.498l.707.707-3.18 3.18-.707-.707M14.828 7.07l-1.415 1.414-1.414-1.413 1.414-1.414zM21.364 3.05L20.95 2.636c-1.181-1.181-3.093-1.181-4.274 0l-2.122 2.122 5.657 5.657 2.122-2.122c1.181-1.181 1.181-3.093 0-4.274zM4.264 16.32l-2.027 5.738 5.738-2.029L4.264 16.32z"/></svg>
+          </div>
+          <h3>Aventura Exclusiva</h3>
+          <p>Helicópteros privados sobre la Cordillera Blanca, kayak en lagunas turquesa y trekking con sherpas certificados.</p>
+        </article>
+
+        <!-- Experiencia 3 -->
+        <article class="experience-card">
+          <div class="experience-icon">
+            <svg viewBox="0 0 24 24" width="32" height="32" aria-hidden="true"><path fill="currentColor" d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg>
+          </div>
+          <h3>Bienestar Ancestral</h3>
+          <p>Rituales de sanación con curanderos quechua, baños termales en volcanes remotos y sesiones de meditación en templos incas.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Sección Nosotros ────────────────────────────────────────────────── -->
+  <section class="section-fullpage section-dark" id="nosotros">
+    <div class="section-inner">
+      <span class="section-tag">QUIÉNES SOMOS</span>
+      <h2 class="section-heading">Diseñadores de <em>Momentos Eternos</em></h2>
+      <p class="section-subtitle">Somos un equipo de viajeros, guías y soñadores que creen que el lujo verdadero está en las experiencias que transforman tu perspectiva del mundo. Cada itinerario es único, trazado a mano, verificado en persona.</p>
+
+      <div class="stats-row">
+        <div class="about-stat">
+          <span class="about-stat-num">12+</span>
+          <span class="about-stat-label">Años de Experiencia</span>
+        </div>
+        <div class="about-stat">
+          <span class="about-stat-num">4,500+</span>
+          <span class="about-stat-label">Viajeros Satisfechos</span>
+        </div>
+        <div class="about-stat">
+          <span class="about-stat-num">28</span>
+          <span class="about-stat-label">Destinos Exclusivos</span>
+        </div>
+        <div class="about-stat">
+          <span class="about-stat-num">98%</span>
+          <span class="about-stat-label">Tasa de Recomendación</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Sección Contacto ────────────────────────────────────────────────── -->
+  <section class="section-fullpage" id="contacto">
+    <div class="section-inner">
+      <span class="section-tag">EMPIEZA TU AVENTURA</span>
+      <h2 class="section-heading">Contáctanos</h2>
+      <p class="section-subtitle">Cuéntanos tu viaje soñado y nuestro equipo diseñará una experiencia a tu medida.</p>
+
+      <form class="contact-form" id="contact-form" novalidate>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="contact-name">Nombre completo</label>
+            <input type="text" id="contact-name" name="name" placeholder="Tu nombre" required autocomplete="name">
+          </div>
+          <div class="form-group">
+            <label for="contact-email">Correo electrónico</label>
+            <input type="email" id="contact-email" name="email" placeholder="tu@email.com" required autocomplete="email">
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="contact-destination">Destino de interés</label>
+            <select id="contact-destination" name="destination">
+              <option value="">Selecciona un destino</option>
+              <option value="machu_picchu">Machu Picchu</option>
+              <option value="nazca">Líneas de Nazca</option>
+              <option value="amazonas">Río Amazonas</option>
+              <option value="titicaca">Lago Titicaca</option>
+              <option value="personalizado">Viaje Personalizado</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="contact-travelers">Número de viajeros</label>
+            <input type="number" id="contact-travelers" name="travelers" min="1" max="20" placeholder="2" autocomplete="off">
+          </div>
+        </div>
+        <div class="form-group form-group-full">
+          <label for="contact-message">Mensaje</label>
+          <textarea id="contact-message" name="message" rows="4" placeholder="Cuéntanos sobre el viaje que sueñas…"></textarea>
+        </div>
+        <button type="submit" class="booking-btn contact-submit-btn">
+          <span>ENVIAR SOLICITUD</span>
+          <svg viewBox="0 0 24 24" width="18" height="18" class="arrow-icon" aria-hidden="true">
+            <path fill="currentColor" d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/>
+          </svg>
+        </button>
+      </form>
+    </div>
+  </section>
+
+  <!-- ── Footer ──────────────────────────────────────────────────────────── -->
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <span class="footer-logo">INTI <span class="logo-accent">PATHS</span></span>
+        <p class="footer-tagline">Luxury Travel Experiences · Perú</p>
+      </div>
+      <nav class="footer-links" aria-label="Enlaces del pie de página">
+        <a href="#destinos">Destinos</a>
+        <a href="#experiencias">Experiencias</a>
+        <a href="#nosotros">Nosotros</a>
+        <a href="#contacto">Contacto</a>
+      </nav>
+      <div class="footer-social">
+        <a href="#" aria-label="Instagram" class="social-link">
+          <svg viewBox="0 0 24 24" width="20" height="20"><path fill="currentColor" d="M7.8 2h8.4C19.4 2 22 4.6 22 7.8v8.4a5.8 5.8 0 01-5.8 5.8H7.8C4.6 22 2 19.4 2 16.2V7.8A5.8 5.8 0 017.8 2m-.2 2A3.6 3.6 0 004 7.6v8.8C4 18.39 5.61 20 7.6 20h8.8a3.6 3.6 0 003.6-3.6V7.6C20 5.61 18.39 4 16.4 4H7.6m9.65 1.5a1.25 1.25 0 110 2.5 1.25 1.25 0 010-2.5M12 7a5 5 0 110 10 5 5 0 010-10m0 2a3 3 0 100 6 3 3 0 000-6z"/></svg>
+        </a>
+        <a href="#" aria-label="Facebook" class="social-link">
+          <svg viewBox="0 0 24 24" width="20" height="20"><path fill="currentColor" d="M12 2.04C6.5 2.04 2 6.53 2 12.06c0 5 3.66 9.15 8.44 9.9v-7H7.9v-2.9h2.54V9.85c0-2.51 1.49-3.89 3.78-3.89 1.09 0 2.23.19 2.23.19v2.47h-1.26c-1.24 0-1.63.77-1.63 1.56v1.88h2.78l-.45 2.9h-2.33v7a10 10 0 008.44-9.9c0-5.53-4.5-10.02-10-10.02z"/></svg>
+        </a>
+        <a href="#" aria-label="WhatsApp" class="social-link">
+          <svg viewBox="0 0 24 24" width="20" height="20"><path fill="currentColor" d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.816 9.816 0 0012.04 2m.01 1.67c2.2 0 4.26.86 5.82 2.42a8.225 8.225 0 012.41 5.83c0 4.54-3.7 8.23-8.24 8.23-1.48 0-2.93-.39-4.19-1.15l-.3-.17-3.12.82.83-3.04-.2-.31a8.188 8.188 0 01-1.26-4.38c.01-4.54 3.7-8.24 8.25-8.25M8.53 7.33c-.16 0-.43.06-.66.31-.22.25-.87.86-.87 2.07 0 1.22.89 2.39 1.01 2.56.13.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.67-1.18.21-.58.21-1.07.14-1.18s-.22-.16-.47-.28-.44-.22-1.47-.73c-.25-.12-.43-.18-.61.18-.18.35-.71.73-.87.88-.16.15-.32.17-.6.06s-1.18-.44-2.25-1.38c-.83-.74-1.39-1.65-1.56-1.93-.16-.28-.02-.43.12-.57.13-.13.28-.34.42-.51.14-.17.19-.28.28-.47.1-.18.05-.34-.02-.47-.07-.13-.61-1.47-.84-2.01-.22-.53-.44-.45-.61-.46-.15-.01-.34-.01-.52-.01z"/></svg>
+        </a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2026 Inti Paths. Todos los derechos reservados. Diseñado con ❤️ en Lima, Perú.</p>
+    </div>
+  </footer>
 
   <!--
     Scripts — Orden de carga:
